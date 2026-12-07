@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة المسجد الذكية</title>
+<meta name="claude:search" content="نموذج تجريبي لصفحة مسجد تفتح من ملصق QR أو NFC على باب المسجد. فيها مواقيت الصلاة والإقامة مع عدّ تنازلي، وخطبة الجمعة مترجمة لعدة لغات، ونموذج للإبلاغ عن الأعطال مع صورة، ولوحة مسؤول لمتابعة البلاغات. تصميم بألوان البلاط الفيروزي والرمل والذهبي مع زخرفة النجمة الثمانية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، وقور، عملي — صفحة يفتحها المصلي على باب المسجد
+   IDEA: لوحة إعلانات المسجد المصنوعة من البلاط الفيروزي
+   PICTURE: قوس مسجد بقبة ومئذنة فوق زخرفة النجمة الثمانية، والصلاة القادمة كبيرة
+   COLOUR/TYPE: فيروزي البلاط + رمل + ذهبي نحاسي؛ Noto Kufi للعناوين و Noto Naskh للنص
+   LAYOUT: عمود واحد مريح للجوال، أقسام متتالية، أزرار كبيرة */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e7,#071a1c);--card:light-dark(#fffdf8,#0d2629);--ink:light-dark(#14282a,#eef3ef);
+--mute:light-dark(#5b6b69,#a3b5b1);--tile:light-dark(#0f6e74,#2aa3a8);--tileD:light-dark(#0a4f54,#0f6e74);
+--gold:light-dark(#b8742a,#e0a253);--line:light-dark(#e3dccd,#1c3a3d);--soft:light-dark(#e8f2f0,#10302f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Naskh Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.k{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;line-height:1.25;text-wrap:balance;margin:0}
+h2{font-size:24px;margin-bottom:14px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.band{padding:28px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--gold);color:#fff;text-align:center;font:600 14px/1.5 "Noto Kufi Arabic",sans-serif;padding:7px 12px}
+.hero{background:var(--tileD);color:#f4efe2;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center;padding-top:26px;padding-bottom:30px}
+.hero h1{font-size:clamp(28px,6vw,40px)}
+.hero .area{opacity:.8;font-size:15px;margin-top:6px}
+.next{margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px}
+.next .lbl{font-size:14px;opacity:.85}
+.next .nm{font:800 clamp(30px,8vw,46px)/1.1 "Noto Kufi Arabic",sans-serif;color:#f3c27f}
+.next .cd{font:700 22px/1.3 "Noto Kufi Arabic",sans-serif;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.next .iq{font-size:14px;opacity:.85}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:260px;margin:0 auto}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font:600 15px "Noto Kufi Arabic",sans-serif;padding:10px 14px;border-radius:999px;background:var(--soft);min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:var(--tile);color:#fff}
+</style>
+<div class="demo">نسخة تجريبية — مقترح غير رسمي لعرض الفكرة</div>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>مسجد الحي</h1>
+      <div class="area">العين — نموذج لمسجد واحد · بيانات تجريبية</div>
+      <div class="next" aria-live="polite">
+        <div class="lbl">الصلاة القادمة</div>
+        <div class="nm" id="nxName">—</div>
+        <div class="cd" id="nxCd">--:--:--</div>
+        <div class="iq" id="nxIq"></div>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 320 280">
+        <defs>
+          <pattern id="st" width="40" height="40" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke="#f3c27f" stroke-opacity=".22" stroke-width="1.2">
+              <rect x="10" y="10" width="20" height="20"/><rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)"/>
+            </g>
+          </pattern>
+          <linearGradient id="dm" x1="0" x2="1"><stop offset="0" stop-color="#2aa3a8"/><stop offset="1" stop-color="#0f6e74"/></linearGradient>
+          <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#e6dcc6"/></linearGradient>
+        </defs>
+        <path d="M20 280V120Q20 20 160 10Q300 20 300 120V280Z" fill="url(#st)" stroke="#f3c27f" stroke-opacity=".5" stroke-width="2"/>
+        <circle cx="232" cy="70" r="16" fill="#f3c27f"/><circle cx="240" cy="65" r="14" fill="#0a4f54"/>
+        <rect x="236" y="96" width="24" height="152" fill="url(#wl)"/>
+        <rect x="231" y="140" width="34" height="7" rx="2" fill="#b8742a"/>
+        <path d="M236 96L248 62L260 96Z" fill="url(#dm)"/>
+        <rect x="246" y="110" width="4" height="18" rx="2" fill="#0f6e74"/>
+        <path d="M62 178Q62 104 150 96Q238 104 238 178Z" fill="url(#dm)"/>
+        <path d="M150 96Q206 102 226 150" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+        <line x1="150" y1="96" x2="150" y2="74" stroke="#f3c27f" stroke-width="3"/>
+        <circle cx="150" cy="70" r="5" fill="#f3c27f"/>
+        <rect x="52" y="176" width="196" height="72" fill="url(#wl)"/>
+        <rect x="52" y="176" width="196" height="8" fill="#b8742a"/>
+        <path d="M134 248V218Q134 200 150 198Q166 200 166 218V248Z" fill="#0a4f54"/>
+        <path d="M78 228V210Q78 200 88 199Q98 200 98 210V228Z M202 228V210Q202 200 212 199Q222 200 222 210V228Z" fill="#0f6e74"/>
+        <rect x="20" y="248" width="280" height="8" fill="#e6dcc6" opacity=".55"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="أقسام الصفحة"><div class="wrap">
+  <a href="#times">المواقيت</a><a href="#khutba">خطبة الجمعة</a><a href="#report">بلّغ عن عطل</a><a href="#about">عن المسجد</a><a href="#admin">لوحة المسؤول</a>
+</div></nav>
+
+<style>
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .p{font:700 18px "Noto Kufi Arabic",sans-serif}
+.row .t{font:700 20px "Noto Kufi Arabic",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .i{font-size:14px;color:var(--mute);white-space:nowrap;min-width:84px;text-align:left}
+.row.now{background:var(--soft);box-shadow:inset -5px 0 0 var(--tile)}
+.row.sun .p,.row.sun .t{color:var(--mute);font-weight:500}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+</style>
+<section class="band" id="times"><div class="wrap">
+  <h2>مواقيت الصلاة اليوم</h2>
+  <div class="list" id="plist"></div>
+  <p class="note" id="dateLine"></p>
+  <p class="note">المواقيت لمدينة العين ومعدّلة لتطابق التقويم الرسمي، وقد يختلف بعضها دقيقة واحدة في أيام أخرى. المرجع الرسمي هو تقويم الهيئة وتطبيقها. أوقات الإقامة تجريبية.</p>
+</div></section>
+
+<style>
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--tile);border-color:var(--tile);color:#fff}
+.kh{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;position:relative}
+.kh h3{font-size:22px;color:var(--tile);margin-bottom:10px}
+.kh .meta{font-size:14px;color:var(--mute);margin-bottom:12px}
+.kh p{margin:0;font-size:var(--ks,18px);line-height:1.95}
+.kh[lang=hi] p,.kh[lang=hi] h3{font-family:"Noto Sans Devanagari",sans-serif}
+.kh[lang=bn] p,.kh[lang=bn] h3{font-family:"Noto Sans Bengali",sans-serif}
+.kh[lang=en] p,.kh[lang=en] h3{font-family:system-ui,sans-serif;line-height:1.7}
+.sz{display:flex;gap:8px;margin-top:12px}
+.sz button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-width:48px;min-height:44px;cursor:pointer;font-weight:700}
+</style>
+<section class="band" id="khutba"><div class="wrap">
+  <h2>خطبة الجمعة بلغتك</h2>
+  <div class="langs" id="langs" role="group" aria-label="اختر اللغة"></div>
+  <article class="kh" id="kh" aria-live="polite"></article>
+  <div class="sz"><button id="kMinus" aria-label="تصغير الخط">أ−</button><button id="kPlus" aria-label="تكبير الخط">أ+</button></div>
+  <p class="note">نص نموذجي مختصر لعرض الفكرة. في النسخة الحقيقية تُنشر الخطبة المعتمدة من الهيئة كل أسبوع.</p>
+</div></section>
+
+<style>
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:16px}
+.form label.h{font:700 16px "Noto Kufi Arabic",sans-serif;display:block;margin-bottom:8px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.cat{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px;cursor:pointer;text-align:center;min-height:64px;line-height:1.35}
+.cat small{display:block;color:var(--mute);font-family:system-ui,sans-serif;font-size:13px}
+.cat[aria-pressed=true]{border-color:var(--tile);background:var(--soft);box-shadow:inset 0 0 0 1px var(--tile)}
+select,textarea,input[type=text]{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea{min-height:96px;resize:vertical}
+.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photo label.btn{border:1.5px dashed var(--tile);color:var(--tile);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.photo img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.send{background:var(--tile);color:#fff;border:0;border-radius:14px;padding:14px;font:700 18px "Noto Kufi Arabic",sans-serif;cursor:pointer;min-height:52px}
+.send:disabled{opacity:.5;cursor:not-allowed}
+.ok{display:none;background:var(--soft);border:1.5px solid var(--tile);border-radius:14px;padding:16px;text-align:center}
+.ok b{font:800 26px "Noto Kufi Arabic",sans-serif;color:var(--tile);display:block;direction:ltr}
+.err{color:#c0392b;font-size:14px;min-height:1em}
+</style>
+<section class="band" id="report"><div class="wrap">
+  <h2>بلّغ عن عطل في المسجد</h2>
+  <form class="form" id="rf" novalidate>
+    <div><span class="h k" style="font-size:16px;font-weight:700;display:block;margin-bottom:8px">نوع العطل</span><div class="cats" id="cats" role="group" aria-label="نوع العطل"></div></div>
+    <div><label class="h" for="place">المكان</label>
+      <select id="place"><option>مصلى الرجال</option><option>مصلى النساء</option><option>أماكن الوضوء ودورات المياه</option><option>الساحة والمواقف</option><option>المدخل</option></select></div>
+    <div><label class="h" for="desc">وصف مختصر (اختياري)</label>
+      <textarea id="desc" maxlength="300" placeholder="مثال: المكيف الثاني من جهة القبلة لا يبرّد"></textarea></div>
+    <div><span class="h k" style="font-size:16px;font-weight:700;display:block;margin-bottom:8px">صورة (اختياري)</span>
+      <div class="photo"><label class="btn" for="pic">إرفاق صورة</label><input type="file" id="pic" accept="image/*" hidden><img id="prev" alt="معاينة الصورة" hidden></div></div>
+    <div><label class="h" for="phone">رقم للتواصل (اختياري)</label><input type="text" id="phone" inputmode="tel" placeholder="05xxxxxxxx"></div>
+    <div class="err" id="err"></div>
+    <button class="send" type="submit">إرسال البلاغ</button>
+    <div class="ok" id="ok">تم استلام بلاغك، جزاك الله خيراً<b id="tk"></b><span class="note">احتفظ برقم البلاغ للمتابعة</span></div>
+  </form>
+</div></section>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.it .l{font-size:14px;color:var(--mute)}.it .v{font:700 17px "Noto Kufi Arabic",sans-serif}
+.fac{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fac span{background:var(--soft);border-radius:999px;padding:6px 14px;font-size:15px}
+.map{display:inline-flex;margin-top:16px;background:var(--gold);color:#fff;text-decoration:none;border-radius:14px;padding:12px 20px;font:700 16px "Noto Kufi Arabic",sans-serif;min-height:48px;align-items:center}
+@media(max-width:420px){.info{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap">
+  <h2>عن المسجد</h2>
+  <div class="info">
+    <div class="it"><div class="l">الإمام</div><div class="v">الشيخ عبدالله (اسم تجريبي)</div></div>
+    <div class="it"><div class="l">المؤذن</div><div class="v">الأخ محمد (اسم تجريبي)</div></div>
+    <div class="it"><div class="l">صلاة الجمعة</div><div class="v">نعم — الخطبة 12:45 ظهراً</div></div>
+    <div class="it"><div class="l">السعة التقريبية</div><div class="v">600 مصلٍّ</div></div>
+  </div>
+  <div class="fac"><span>مصلى نساء</span><span>مواقف سيارات</span><span>دورات مياه</span><span>مدخل لأصحاب الهمم</span><span>حلقة تحفيظ بعد العصر</span></div>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=Al+Ain+mosque">الموقع على الخريطة</a>
+</div></section>
+
+<style>
+.adm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 18px}
+.adm summary{cursor:pointer;font:700 18px "Noto Kufi Arabic",sans-serif;padding:12px 0;min-height:44px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.stats div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font:800 24px "Noto Kufi Arabic",sans-serif}
+.tix{display:grid;gap:10px;padding-bottom:16px}
+.tc{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.tc img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.tc .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:700}
+.tc .ds{font-size:15px;color:var(--mute)}
+.st{border:0;border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer;min-height:32px;font-weight:700}
+.s0{background:#f6d7cf;color:#8a2b17}.s1{background:#f6e7c6;color:#7a5410}.s2{background:#d3efe2;color:#145c3a}
+.del{background:none;border:0;color:var(--mute);cursor:pointer;font-size:14px;text-decoration:underline;min-height:32px}
+.empty{color:var(--mute);text-align:center;padding:18px}
+.login{display:grid;gap:10px;padding:6px 0 16px}
+.login input{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.login button,.out{background:var(--tile);color:#fff;border:0;border-radius:12px;padding:12px;font:700 16px "Noto Kufi Arabic",sans-serif;cursor:pointer;min-height:48px}
+.login button:disabled{opacity:.5;cursor:wait}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:6px}
+.out{background:none;color:var(--mute);border:1px solid var(--line);padding:6px 14px;min-height:36px;font-size:14px}
+.tc img{cursor:zoom-in}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:26px 16px 40px}
+</style>
+<section class="band" id="admin"><div class="wrap">
+  <details class="adm" id="admBox">
+    <summary>لوحة المسؤول عن المسجد</summary>
+    <form class="login" id="lf">
+      <input type="email" id="lEmail" autocomplete="username" placeholder="البريد الإلكتروني" required dir="ltr">
+      <input type="password" id="lPass" autocomplete="current-password" placeholder="كلمة المرور" required dir="ltr">
+      <button type="submit" id="lBtn">دخول المسؤول</button>
+      <div class="err" id="lErr"></div>
+    </form>
+    <div id="admIn" hidden>
+      <div class="who"><span id="who"></span><button type="button" class="out" id="lOut">خروج</button></div>
+      <div class="stats" id="stats"></div>
+      <div class="tix" id="tix"></div>
+    </div>
+    <p class="note">البلاغات تُحفظ في قاعدة بيانات وتظهر هنا لحظياً على أي جهاز يدخل منه المسؤول.</p>
+  </details>
+</div></section>
+<footer>بطاقة المسجد الذكية — نموذج مقترح · امسح الملصق على باب المسجد لفتح هذه الصفحة</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+{
+/* Supabase — مشروع rent-alnoud. المفتاح العام آمن في الصفحة؛ الحماية من سياسات RLS في قاعدة البيانات */
+const SB_URL='https://vfveyjvwckeizylxtbwn.supabase.co',SB_KEY='sb_publishable_SlvZIUGorW4ukvzJV7JgzQ_S7Q6yss9';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* ---- Prayer times (approximate, Al Ain) ---- */
+const LAT=24.2075,LNG=55.7447,TZ=4,FAJR=18.2,ISHA=18.2;
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sun(jd){const D=jd-2451545,g=fix(357.529+0.98560028*D,360),q=fix(280.459+0.98564736*D,360),L=fix(q+1.915*Math.sin(rad(g))+0.020*Math.sin(rad(2*g)),360),e=23.439-0.00000036*D,RA=fix(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,24);return{decl:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:q/15-RA}}
+function times(date){
+  const jd=julian(date.getFullYear(),date.getMonth()+1,date.getDate())-LNG/(15*24);
+  const mid=t=>fix(12-sun(jd+t).eqt,24);
+  const ang=(a,t,ccw)=>{const s=sun(jd+t),n=mid(t),T=deg(Math.acos((-Math.sin(rad(a))-Math.sin(rad(s.decl))*Math.sin(rad(LAT)))/(Math.cos(rad(s.decl))*Math.cos(rad(LAT)))))/15;return n+(ccw?-T:T)};
+  const asr=t=>{const s=sun(jd+t);return ang(-deg(Math.atan(1/(1+Math.tan(rad(Math.abs(LAT-s.decl)))))),t)};
+  const adj=h=>h+TZ-LNG/15;
+  const r={fajr:adj(ang(FAJR,5/24,true)),sunrise:adj(ang(0.833,6/24,true)),dhuhr:adj(mid(12/24))+1/60,asr:adj(asr(13/24)),maghrib:adj(ang(0.833,18/24))+1/60,isha:adj(ang(ISHA,18/24))};
+  for(const k in OFF)r[k]+=OFF[k]/60;
+  return r;
+}
+/* تعديل يدوي بالدقائق ليطابق التقويم الرسمي لمدينة العين */
+const OFF={fajr:0,sunrise:-5,dhuhr:2,asr:1,maghrib:3,isha:0};
+const P=[{k:'fajr',n:'الفجر',iq:25},{k:'sunrise',n:'الشروق',iq:null},{k:'dhuhr',n:'الظهر',iq:20},{k:'asr',n:'العصر',iq:20},{k:'maghrib',n:'المغرب',iq:5},{k:'isha',n:'العشاء',iq:20}];
+const toMin=h=>Math.round(h*60);
+const fmt=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60,ap=h<12?'ص':'م';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+' '+ap};
+let today=null,tm=null;
+function renderTimes(){
+  const now=new Date();
+  if(!today||today!==now.toDateString()){today=now.toDateString();tm=times(now);
+    try{$('dateLine').textContent=now.toLocaleDateString('ar-AE',{weekday:'long',day:'numeric',month:'long'})+' — '+now.toLocaleDateString('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'})}catch(e){}}
+  const nm=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+  const pr=P.filter(p=>p.iq!==null);
+  let nx=pr.find(p=>toMin(tm[p.k])>nm),tomorrow=false;
+  if(!nx){nx=pr[0];tomorrow=true}
+  let cur=null;for(const p of pr){if(toMin(tm[p.k])<=nm)cur=p.k}
+  $('plist').innerHTML=P.map(p=>`<div class="row${p.k===cur?' now':''}${p.iq===null?' sun':''}"><span class="p">${p.n}</span><span class="t">${fmt(toMin(tm[p.k]))}</span><span class="i">${p.iq===null?'':'الإقامة '+fmt(toMin(tm[p.k])+p.iq)}</span></div>`).join('');
+  const target=toMin(tm[nx.k])+(tomorrow?1440:0);
+  let left=Math.max(0,Math.round((target-nm)*60));
+  const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+  $('nxName').textContent=nx.n+(tomorrow?' (غداً)':'');
+  $('nxCd').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
+  $('nxIq').textContent='الأذان '+fmt(toMin(tm[nx.k]))+' · الإقامة '+fmt(toMin(tm[nx.k])+nx.iq);
+}
+renderTimes();setInterval(renderTimes,1000);
+
+/* ---- Khutba ---- */
+const K=[
+ {l:'ar',dir:'rtl',name:'العربية',t:'الأمانة في العمل',m:'خطبة الجمعة — نص مختصر',p:'عباد الله، إن الأمانة من أعظم الأخلاق التي أمر بها الإسلام، وهي تشمل كل عمل يقوم به الإنسان. فالعامل الذي يتقن عمله ويحفظ وقته ويحافظ على أموال غيره أمين، والموظف الذي يخدم الناس بصدق ورحمة أمين. وقد قال النبي ﷺ: «إن الله يحب إذا عمل أحدكم عملاً أن يتقنه». فلنحرص على إتقان أعمالنا، والوفاء بعهودنا، وأداء الحقوق إلى أهلها، فإن ذلك سبب للبركة في الرزق وطمأنينة في القلب.'},
+ {l:'en',dir:'ltr',name:'English',t:'Trustworthiness at work',m:'Friday sermon — short version',p:'Servants of Allah, trustworthiness (amanah) is one of the greatest qualities Islam commands, and it covers every task a person does. The worker who does his job well, values his time and protects other people’s property is trustworthy, and the employee who serves people with honesty and kindness is trustworthy. The Prophet ﷺ said: “Allah loves that when one of you does a job, he does it with excellence.” So let us take care to perfect our work, keep our promises and give every person their right, for this brings blessing in our provision and peace to our hearts.'},
+ {l:'ur',dir:'rtl',name:'اردو',t:'کام میں امانت داری',m:'خطبۂ جمعہ — مختصر',p:'اللہ کے بندو! امانت داری اُن عظیم اخلاق میں سے ہے جن کا اسلام نے حکم دیا ہے، اور یہ انسان کے ہر کام میں شامل ہے۔ جو مزدور اپنا کام اچھی طرح کرتا ہے، اپنے وقت کی قدر کرتا ہے اور دوسروں کے مال کی حفاظت کرتا ہے، وہ امانت دار ہے، اور جو ملازم سچائی اور مہربانی سے لوگوں کی خدمت کرتا ہے، وہ بھی امانت دار ہے۔ نبی کریم ﷺ نے فرمایا: «اللہ تعالیٰ پسند کرتا ہے کہ جب تم میں سے کوئی کام کرے تو اسے مہارت سے کرے»۔ آئیے اپنے کاموں کو بہتر بنائیں، اپنے وعدے پورے کریں اور ہر ایک کا حق ادا کریں، کیونکہ اس سے رزق میں برکت اور دل کو سکون ملتا ہے۔'},
+ {l:'hi',dir:'ltr',name:'हिन्दी',t:'काम में अमानतदारी',m:'जुमे का ख़ुत्बा — संक्षेप में',p:'अल्लाह के बंदो! अमानतदारी उन महान गुणों में से है जिनका इस्लाम ने हुक्म दिया है, और यह इंसान के हर काम में शामिल है। जो मज़दूर अपना काम अच्छी तरह करता है, अपने समय की क़द्र करता है और दूसरों के माल की हिफ़ाज़त करता है, वह अमानतदार है; और जो कर्मचारी सच्चाई और मेहरबानी से लोगों की सेवा करता है, वह भी अमानतदार है। नबी ﷺ ने फ़रमाया: “अल्लाह को यह पसंद है कि जब तुम में से कोई काम करे तो उसे अच्छी तरह करे।” आइए हम अपना काम बेहतर करें, अपने वादे पूरे करें और हर किसी का हक़ अदा करें, क्योंकि इससे रोज़ी में बरकत और दिल को सुकून मिलता है।'},
+ {l:'bn',dir:'ltr',name:'বাংলা',t:'কাজে আমানতদারি',m:'জুমার খুতবা — সংক্ষেপে',p:'আল্লাহর বান্দাগণ! আমানতদারি ইসলামের নির্দেশিত মহান গুণগুলোর একটি, এবং এটি মানুষের প্রতিটি কাজের সাথে জড়িত। যে শ্রমিক নিজের কাজ ভালোভাবে করে, সময়ের মূল্য দেয় এবং অন্যের সম্পদ রক্ষা করে, সে আমানতদার; আর যে কর্মচারী সততা ও দয়ার সাথে মানুষের সেবা করে, সে-ও আমানতদার। নবী ﷺ বলেছেন: “আল্লাহ পছন্দ করেন, তোমাদের কেউ যখন কোনো কাজ করে, তখন সে যেন তা সুন্দরভাবে করে।” আসুন আমরা আমাদের কাজ সুন্দরভাবে করি, প্রতিশ্রুতি রক্ষা করি এবং প্রত্যেকের প্রাপ্য অধিকার আদায় করি, কারণ এতে রিজিকে বরকত আসে এবং অন্তরে প্রশান্তি আসে।'}
+];
+let lang=store.get('mq_lang','ar'),ks=store.get('mq_ks',18);
+function renderK(){
+  const k=K.find(x=>x.l===lang)||K[0];
+  $('langs').innerHTML=K.map(x=>`<button type="button" class="chip" data-l="${x.l}" aria-pressed="${x.l===k.l}" lang="${x.l}">${x.name}</button>`).join('');
+  const a=$('kh');a.lang=k.l;a.dir=k.dir;a.style.setProperty('--ks',ks+'px');
+  a.innerHTML=`<h3>${esc(k.t)}</h3><div class="meta">${esc(k.m)}</div><p>${esc(k.p)}</p>`;
+}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;store.set('mq_lang',lang);renderK()});
+$('kPlus').onclick=()=>{ks=Math.min(28,ks+2);store.set('mq_ks',ks);renderK()};
+$('kMinus').onclick=()=>{ks=Math.max(14,ks-2);store.set('mq_ks',ks);renderK()};
+renderK();
+
+/* ---- Report ---- */
+const C=[['تكييف','AC'],['ماء ودورات مياه','Water / WC'],['إضاءة وكهرباء','Lights'],['نظافة','Cleaning'],['مكبرات الصوت','Speakers'],['سجاد وأثاث','Carpet'],['أخرى','Other']];
+let cat=null,photo=null;
+$('cats').innerHTML=C.map((c,i)=>`<button type="button" class="cat" data-i="${i}" aria-pressed="false">${c[0]}<small>${c[1]}</small></button>`).join('');
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=+b.dataset.i;for(const x of $('cats').children)x.setAttribute('aria-pressed',x===b);$('err').textContent=''});
+$('pic').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const s=Math.min(1,480/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.6);$('prev').src=photo;$('prev').hidden=false;URL.revokeObjectURL(url)};
+  img.onerror=()=>{$('err').textContent='تعذّر قراءة الصورة، جرّب صورة أخرى'};
+  img.src=url;
+});
+const ST=['جديد','قيد المعالجة','تم الإصلاح'];
+const tkNo=id=>'M-'+(1000+Number(id));
+const sendBtn=document.querySelector('#rf .send');
+$('rf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(cat===null){$('err').textContent='اختر نوع العطل أولاً';return}
+  if(!sb){$('err').textContent='تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم أعد تحميل الصفحة';return}
+  $('err').textContent='';$('ok').style.display='none';
+  sendBtn.disabled=true;sendBtn.textContent='جارٍ الإرسال…';
+  const {data,error}=await sb.rpc('submit_mosque_report',{p_cat:cat,p_place:$('place').value,p_desc:$('desc').value.trim(),p_phone:$('phone').value.trim(),p_photo:photo});
+  sendBtn.disabled=false;sendBtn.textContent='إرسال البلاغ';
+  if(error){
+    $('err').textContent=/too_many/.test(error.message)?'وصلت بلاغات كثيرة الآن، حاول بعد دقائق':'لم يُرسل البلاغ، تأكد من الإنترنت وحاول مرة أخرى';
+    return;
+  }
+  $('tk').textContent=tkNo(data);$('ok').style.display='block';
+  $('desc').value='';$('phone').value='';photo=null;$('prev').hidden=true;$('pic').value='';cat=null;
+  for(const x of $('cats').children)x.setAttribute('aria-pressed','false');
+});
+
+/* ---- Admin ---- */
+let tickets=[],chan=null;
+function renderAdm(){
+  const n=[0,0,0];tickets.forEach(t=>n[t.status]++);
+  $('stats').innerHTML=ST.map((s,i)=>`<div><b>${n[i]}</b>${s}</div>`).join('');
+  $('tix').innerHTML=tickets.length?tickets.map(t=>`<div class="tc">${t.photo?`<img src="${esc(t.photo)}" alt="صورة العطل" data-z="${t.id}">`:'<span></span>'}<div><div class="hd"><span dir="ltr">${tkNo(t.id)}</span><span>${esc(C[t.cat]?C[t.cat][0]:'')}</span><button type="button" class="st s${t.status}" data-i="${t.id}" title="اضغط لتغيير الحالة">${ST[t.status]}</button></div><div class="ds">${esc(t.place)}${t.descr?' — '+esc(t.descr):''}</div><div class="ds">${esc(new Date(t.created_at).toLocaleString('ar-AE',{dateStyle:'medium',timeStyle:'short'}))}${t.phone?` · <a href="tel:${esc(t.phone)}" dir="ltr">${esc(t.phone)}</a>`:''} <button type="button" class="del" data-d="${t.id}">حذف</button></div></div></div>`).join(''):'<div class="empty">لا توجد بلاغات بعد.</div>';
+}
+async function loadTickets(){
+  const {data,error}=await sb.from('mosque_reports').select('*').order('created_at',{ascending:false}).limit(300);
+  if(error){$('tix').innerHTML='<div class="empty">تعذّر تحميل البلاغات</div>';return}
+  tickets=data;renderAdm();
+}
+async function showAdmin(session){
+  if(!session){
+    $('lf').hidden=false;$('admIn').hidden=true;tickets=[];
+    if(chan){sb.removeChannel(chan);chan=null}
+    return;
+  }
+  const {data:me}=await sb.from('mosque_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+  if(!me){$('lErr').textContent='هذا الحساب ليس مسؤولاً عن المسجد';await sb.auth.signOut();return}
+  $('lf').hidden=true;$('admIn').hidden=false;$('lErr').textContent='';
+  $('who').textContent=session.user.email;
+  await loadTickets();
+  if(!chan)chan=sb.channel('mosque_reports').on('postgres_changes',{event:'*',schema:'public',table:'mosque_reports'},loadTickets).subscribe();
+}
+if(sb){
+  $('lf').addEventListener('submit',async e=>{
+    e.preventDefault();$('lErr').textContent='';$('lBtn').disabled=true;
+    const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
+    $('lBtn').disabled=false;
+    if(error)$('lErr').textContent='البريد أو كلمة المرور غير صحيحة';else $('lPass').value='';
+  });
+  $('lOut').onclick=()=>sb.auth.signOut();
+  let lastUid;
+  sb.auth.onAuthStateChange((ev,session)=>{
+    const uid=session?session.user.id:null;if(uid===lastUid)return;lastUid=uid;
+    setTimeout(()=>showAdmin(session),0);
+  });
+  $('tix').addEventListener('click',async e=>{
+    const s=e.target.closest('.st'),d=e.target.closest('.del'),z=e.target.closest('[data-z]');
+    if(z){const w=window.open();if(w){const im=w.document.createElement('img');im.src=z.src;im.style.maxWidth='100%';w.document.body.appendChild(im)}return}
+    if(s){
+      const t=tickets.find(x=>x.id==s.dataset.i);if(!t)return;
+      const ns=(t.status+1)%3;
+      const {error}=await sb.from('mosque_reports').update({status:ns}).eq('id',t.id);
+      if(!error){t.status=ns;renderAdm()}else alert('تعذّر تحديث الحالة');
+    }else if(d){
+      if(!confirm('حذف البلاغ '+tkNo(d.dataset.d)+'؟'))return;
+      const {error}=await sb.from('mosque_reports').delete().eq('id',d.dataset.d);
+      if(!error){tickets=tickets.filter(x=>x.id!=d.dataset.d);renderAdm()}else alert('تعذّر الحذف');
+    }
+  });
+}else{
+  $('lErr').textContent='تعذّر تحميل مكتبة الاتصال. أعد تحميل الصفحة';
+}
+}
+</script>
+</body>
+</html>

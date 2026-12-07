@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بطاقة المسجد الذكية</title>
+<meta name="description" content="مواقيت الصلاة وخطبة الجمعة والإبلاغ عن الأعطال — مسجد المرحوم غلوم علي عبد الله الخوري">
+<meta property="og:title" content="مسجد المرحوم غلوم علي عبد الله الخوري">
+<meta property="og:image" content="images/exterior.webp">
+<link rel="preload" as="image" href="images/exterior-s.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="images/exterior.webp" media="(min-width:761px)">
+<title>مسجد المرحوم غلوم علي عبد الله الخوري</title>
 <meta name="claude:search" content="نموذج تجريبي لصفحة مسجد تفتح من ملصق QR أو NFC على باب المسجد. فيها مواقيت الصلاة والإقامة مع عدّ تنازلي، وخطبة الجمعة مترجمة لعدة لغات، ونموذج للإبلاغ عن الأعطال مع صورة، ولوحة مسؤول لمتابعة البلاغات. تصميم بألوان البلاط الفيروزي والرمل والذهبي مع زخرفة النجمة الثمانية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,17 +39,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <style>
 .demo{background:var(--gold);color:#fff;text-align:center;font:600 14px/1.5 "Noto Kufi Arabic",sans-serif;padding:7px 12px}
-.hero{background:var(--tileD);color:#f4efe2;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center;padding-top:26px;padding-bottom:30px}
-.hero h1{font-size:clamp(28px,6vw,40px)}
-.hero .area{opacity:.8;font-size:15px;margin-top:6px}
-.next{margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px}
+.hero{position:relative;overflow:hidden;color:#fff;background:#0a4f54 url(images/exterior-s.webp) center 30%/cover no-repeat;min-height:min(86vh,620px);display:flex;align-items:flex-end}
+@media(min-width:761px){.hero{background-image:url(images/exterior.webp)}}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,33,.15) 0%,rgba(6,30,33,.35) 40%,rgba(6,40,44,.92) 100%)}
+.hero .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:26px}
+.hero .pre{font:600 15px "Noto Kufi Arabic",sans-serif;color:#f3c27f;letter-spacing:.5px}
+.hero h1{font-size:clamp(28px,7.4vw,44px);font-weight:800;text-shadow:0 2px 18px rgba(0,0,0,.45);margin-top:4px}
+.hero .orn{display:block;width:120px;height:14px;margin:12px 0 4px}
+.hero .area{opacity:.9;font-size:15px;margin-top:4px}
+.next{margin-top:18px;background:rgba(6,40,44,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,194,127,.35);border-radius:18px;padding:14px 16px;max-width:420px}
 .next .lbl{font-size:14px;opacity:.85}
 .next .nm{font:800 clamp(30px,8vw,46px)/1.1 "Noto Kufi Arabic",sans-serif;color:#f3c27f}
 .next .cd{font:700 22px/1.3 "Noto Kufi Arabic",sans-serif;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .next .iq{font-size:14px;opacity:.85}
-.art svg{width:100%;height:auto;display:block}
-@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:260px;margin:0 auto}}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
 .nav a{flex:none;text-decoration:none;color:var(--ink);font:600 15px "Noto Kufi Arabic",sans-serif;padding:10px 14px;border-radius:999px;background:var(--soft);min-height:44px;display:flex;align-items:center}
@@ -53,48 +60,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 <div class="demo">نسخة تجريبية — مقترح غير رسمي لعرض الفكرة</div>
 <header class="hero">
   <div class="wrap">
-    <div>
-      <h1>مسجد الحي</h1>
-      <div class="area">العين — نموذج لمسجد واحد · بيانات تجريبية</div>
-      <div class="next" aria-live="polite">
-        <div class="lbl">الصلاة القادمة</div>
-        <div class="nm" id="nxName">—</div>
-        <div class="cd" id="nxCd">--:--:--</div>
-        <div class="iq" id="nxIq"></div>
-      </div>
-    </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 320 280">
-        <defs>
-          <pattern id="st" width="40" height="40" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="#f3c27f" stroke-opacity=".22" stroke-width="1.2">
-              <rect x="10" y="10" width="20" height="20"/><rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)"/>
-            </g>
-          </pattern>
-          <linearGradient id="dm" x1="0" x2="1"><stop offset="0" stop-color="#2aa3a8"/><stop offset="1" stop-color="#0f6e74"/></linearGradient>
-          <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#e6dcc6"/></linearGradient>
-        </defs>
-        <path d="M20 280V120Q20 20 160 10Q300 20 300 120V280Z" fill="url(#st)" stroke="#f3c27f" stroke-opacity=".5" stroke-width="2"/>
-        <circle cx="232" cy="70" r="16" fill="#f3c27f"/><circle cx="240" cy="65" r="14" fill="#0a4f54"/>
-        <rect x="236" y="96" width="24" height="152" fill="url(#wl)"/>
-        <rect x="231" y="140" width="34" height="7" rx="2" fill="#b8742a"/>
-        <path d="M236 96L248 62L260 96Z" fill="url(#dm)"/>
-        <rect x="246" y="110" width="4" height="18" rx="2" fill="#0f6e74"/>
-        <path d="M62 178Q62 104 150 96Q238 104 238 178Z" fill="url(#dm)"/>
-        <path d="M150 96Q206 102 226 150" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
-        <line x1="150" y1="96" x2="150" y2="74" stroke="#f3c27f" stroke-width="3"/>
-        <circle cx="150" cy="70" r="5" fill="#f3c27f"/>
-        <rect x="52" y="176" width="196" height="72" fill="url(#wl)"/>
-        <rect x="52" y="176" width="196" height="8" fill="#b8742a"/>
-        <path d="M134 248V218Q134 200 150 198Q166 200 166 218V248Z" fill="#0a4f54"/>
-        <path d="M78 228V210Q78 200 88 199Q98 200 98 210V228Z M202 228V210Q202 200 212 199Q222 200 222 210V228Z" fill="#0f6e74"/>
-        <rect x="20" y="248" width="280" height="8" fill="#e6dcc6" opacity=".55"/>
-      </svg>
+    <div class="pre">مسجد المرحوم</div>
+    <h1>غلوم علي عبد الله الخوري</h1>
+    <svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7H46M74 7H120" stroke="#f3c27f" stroke-opacity=".7"/><g fill="none" stroke="#f3c27f" stroke-width="1.4"><rect x="54" y="1" width="12" height="12"/><rect x="54" y="1" width="12" height="12" transform="rotate(45 60 7)"/></g></svg>
+    <div class="area">العين، الإمارات العربية المتحدة</div>
+    <div class="next" aria-live="polite">
+      <div class="lbl">الصلاة القادمة</div>
+      <div class="nm" id="nxName">—</div>
+      <div class="cd" id="nxCd">--:--:--</div>
+      <div class="iq" id="nxIq"></div>
     </div>
   </div>
 </header>
 <nav class="nav" aria-label="أقسام الصفحة"><div class="wrap">
-  <a href="#times">المواقيت</a><a href="#khutba">خطبة الجمعة</a><a href="#report">بلّغ عن عطل</a><a href="#about">عن المسجد</a><a href="#admin">لوحة المسؤول</a>
+  <a href="#times">المواقيت</a><a href="#khutba">خطبة الجمعة</a><a href="#report">بلّغ عن عطل</a><a href="#gallery">صور المسجد</a><a href="#about">عن المسجد</a><a href="#admin">لوحة المسؤول</a>
 </div></nav>
 
 <style>
@@ -173,6 +152,42 @@ textarea{min-height:96px;resize:vertical}
 </div></section>
 
 <style>
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:120px;gap:8px}
+.gal button{padding:0;border:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--soft);position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal button:hover img{transform:scale(1.04)}
+.gal button::after{content:attr(data-cap);position:absolute;inset:auto 0 0 0;padding:22px 12px 8px;color:#fff;font:600 13px "Noto Kufi Arabic",sans-serif;text-align:right;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.g1{grid-column:1/-1;grid-row:span 2}
+.g2{grid-column:span 4;grid-row:span 2}.g3{grid-column:span 2;grid-row:span 2}
+.g4{grid-column:span 3;grid-row:span 2}.g5{grid-column:span 3;grid-row:span 2}
+@media(min-width:620px){.gal{grid-auto-rows:150px}}
+.lb{border:0;padding:0;background:rgba(4,16,18,.94);max-width:none;max-height:none;width:100%;height:100%;color:#fff}
+.lb::backdrop{background:rgba(0,0,0,.6)}
+.lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lb img{max-width:96vw;max-height:80vh;object-fit:contain;border-radius:10px}
+.lb p{font:600 15px "Noto Kufi Arabic",sans-serif;margin:12px 0 0}
+.lb .x,.lb .nv{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:999px;width:48px;height:48px;font-size:24px;cursor:pointer}
+.lb .x{top:14px;left:14px}.lb .nv{top:50%;transform:translateY(-50%)}.lb .pv{right:10px}.lb .nx{left:10px}
+</style>
+<section class="band" id="gallery"><div class="wrap">
+  <h2>صور المسجد</h2>
+  <div class="gal" id="gal">
+    <button type="button" class="g1" data-i="0" data-cap="المصلى الرئيسي"><img src="images/panorama-s.webp" alt="منظر بانورامي للمصلى الرئيسي بسجاده الأخضر ونوافذه المزخرفة" loading="lazy" width="1140" height="447"></button>
+    <button type="button" class="g2" data-i="1" data-cap="المحراب والمنبر"><img src="images/hall-s.webp" alt="المحراب والمنبر تحت الثريا الذهبية" loading="lazy" width="760" height="570"></button>
+    <button type="button" class="g3" data-i="2" data-cap="المئذنة"><img src="images/minaret-s.webp" alt="المئذنة والهلال عند الغروب مع القمر" loading="lazy" width="467" height="760"></button>
+    <button type="button" class="g4" data-i="3" data-cap="الثريا"><img src="images/chandelier-s.webp" alt="الثريا الذهبية المنقوش عليها الشهادتان" loading="lazy" width="570" height="760" style="object-position:center 35%"></button>
+    <button type="button" class="g5" data-i="4" data-cap="الواجهة"><img src="images/exterior-s.webp" alt="واجهة المسجد بمئذنتيه والحديقة" loading="lazy" width="760" height="428"></button>
+  </div>
+</div></section>
+<dialog class="lb" id="lb" aria-label="عرض الصورة">
+  <button type="button" class="x" id="lbX" aria-label="إغلاق">✕</button>
+  <button type="button" class="nv pv" id="lbP" aria-label="الصورة السابقة">›</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+  <button type="button" class="nv nx" id="lbN" aria-label="الصورة التالية">‹</button>
+</dialog>
+
+<style>
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .it .l{font-size:14px;color:var(--mute)}.it .v{font:700 17px "Noto Kufi Arabic",sans-serif}
@@ -234,7 +249,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:26px 16px 40px
     <p class="note">البلاغات تُحفظ في قاعدة بيانات وتظهر هنا لحظياً على أي جهاز يدخل منه المسؤول.</p>
   </details>
 </div></section>
-<footer>بطاقة المسجد الذكية — نموذج مقترح · امسح الملصق على باب المسجد لفتح هذه الصفحة</footer>
+<footer>مسجد المرحوم غلوم علي عبد الله الخوري — رحم الله من بناه وجعله في ميزان حسناته<br>امسح الملصق على باب المسجد لفتح هذه الصفحة</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
@@ -305,6 +320,19 @@ $('langs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(
 $('kPlus').onclick=()=>{ks=Math.min(28,ks+2);store.set('mq_ks',ks);renderK()};
 $('kMinus').onclick=()=>{ks=Math.max(14,ks-2);store.set('mq_ks',ks);renderK()};
 renderK();
+
+/* ---- Gallery ---- */
+const G=['panorama','hall','minaret','chandelier','exterior'];
+const gb=[...document.querySelectorAll('#gal button')];
+let gi=0;
+function showG(i){gi=(i+G.length)%G.length;const b=gb[gi];$('lbImg').src='images/'+G[gi]+'.webp';$('lbImg').alt=b.querySelector('img').alt;$('lbCap').textContent=b.dataset.cap}
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showG(+b.dataset.i);$('lb').showModal()});
+$('lbX').onclick=()=>$('lb').close();
+$('lbN').onclick=()=>showG(gi+1);$('lbP').onclick=()=>showG(gi-1);
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
+$('lb').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showG(gi+1);else if(e.key==='ArrowRight')showG(gi-1)});
+let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)showG(gi+(d>0?1:-1));tx=null});
 
 /* ---- Report ---- */
 const C=[['تكييف','AC'],['ماء ودورات مياه','Water / WC'],['إضاءة وكهرباء','Lights'],['نظافة','Cleaning'],['مكبرات الصوت','Speakers'],['سجاد وأثاث','Carpet'],['أخرى','Other']];
